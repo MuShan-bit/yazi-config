@@ -1,6 +1,6 @@
 # A TOML linter such as https://taplo.tamasfe.dev/ can use this schema to validate your config.
 # If you encounter any issues, please make an issue at https://github.com/yazi-rs/schemas.
-"$schema" = "https://yazi-rs.github.io/schemas/yazi.json"
+#:schema https://yazi-rs.github.io/schemas/yazi.json
 
 [mgr]
 ratio          = [ 1, 2, 3 ]            # 窗口分割比例：预览/主面板/详情面板
@@ -14,7 +14,6 @@ show_hidden    = false                  # 隐藏以.开头的文件
 show_symlink   = true                   # 显示符号链接箭头
 scrolloff      = 5                      # 光标距离边缘最少保留5行
 mouse_events   = [ "click", "scroll" ]  # 启用鼠标点击和滚动
-title_format   = "Yazi: {cwd}"          # 窗口标题格式，显示当前目录
 
 [preview]
 wrap            = "no"                  # 文本预览不自动换行
@@ -31,40 +30,40 @@ ueberzug_offset = [ 0, 0, 0, 0 ]        # Ueberzug偏移量[x,y,width,height]
 [opener]
 # 文本编辑器
 "edit" = [
-    { run = 'nvim "$@"', desc = "[编辑] NVIM", block = true, for = "macos" },
-	{ run = 'code %*',    orphan = true, desc = "[编辑] code",           for = "windows" },
-	{ run = 'code -w %*', block = true,  desc = "[编辑] code (block)",   for = "windows" },
+    { run = 'nvim %s', desc = "[编辑] NVIM", block = true, for = "macos" },
+	{ run = 'code %s',    orphan = true, desc = "[编辑] code",           for = "windows" },
+	{ run = 'code -w %s', block = true,  desc = "[编辑] code (block)",   for = "windows" },
 ]
 # 打开文件
 open = [
-	{ run = 'open "$@"',                    desc = "[打开] 默认", for = "macos" },
-	{ run = 'start "" "%1"', orphan = true, desc = "[打开] 默认", for = "windows" },
+	{ run = 'open %s',                    desc = "[打开] 默认", for = "macos" },
+	{ run = 'start "" %s1', orphan = true, desc = "[打开] 默认", for = "windows" },
 ]
 # 预览文件
 reveal = [
-	{ run = 'open -R "$1"',                         desc = "[目录] 访达", for = "macos" },
-	{ run = 'explorer /select,"%1"', orphan = true, desc = "[目录] 资源管理器", for = "windows" },
+	{ run = 'open -R %s1',                         desc = "[目录] 访达", for = "macos" },
+	{ run = 'explorer /select,%s1', orphan = true, desc = "[目录] 资源管理器", for = "windows" },
 ]
 # 解压文件
 extract = [
-	{ run = 'ya pub extract --list %*',   desc = "[解压]", for = "windows" },
+	{ run = 'ya pub extract --list %s',   desc = "[解压]", for = "windows" },
 ]
 # 压缩文件
 compress = [
-	{ run = 'ya pub compress --list %*',   desc = "[压缩]", for = "windows" },
+	{ run = 'ya pub compress --list %s',   desc = "[压缩]", for = "windows" },
 ]
 # 播放媒体
 play = [
-    { run = 'open "$@"', desc = "[播放] 默认播放器", orphan = true, for = "macos" },
-	{ run = 'mpv --force-window %*', orphan = true, for = "windows" },
-	{ run = '''mediainfo "$1"; echo "Press enter to exit"; read _''', block = true, desc = "[信息] 媒体信息", for = "unix" },
+    { run = 'open %s', desc = "[播放] 默认播放器", orphan = true, for = "macos" },
+	{ run = 'mpv --force-window %s', orphan = true, for = "windows" },
+	{ run = '''mediainfo %s1; echo "Press enter to exit"; read _''', block = true, desc = "[信息] 媒体信息", for = "unix" },
 ]
 
 # 什么文件需要用什么方式启动？
 [open]
 rules = [
 	# Folder
-	{ mime = "inode/directory", use = [ "open", "reveal" ] },
+	{ mime = "folder/*", use = [ "open", "reveal" ] },
 	# Text
 	{ mime = "text/*", use = [ "edit", "reveal" ] },
 	# Image
@@ -85,8 +84,11 @@ rules = [
 
 # 任务系统
 [tasks]
-micro_workers    = 10                       # 微任务工作线程数（快速操作）
-macro_workers    = 10                       # 宏任务工作线程数（重操作）
+file_workers    = 10                       # 文件操作工作线程数
+plugin_workers  = 10                       # 插件任务工作线程数
+fetch_workers   = 10                       # MIME 获取工作线程数
+preload_workers = 10                       # 预加载工作线程数
+process_workers = 10                       # 外部进程工作线程数
 bizarre_retry    = 3                        # 异常重试次数
 image_alloc      = 536870912                # 图片内存分配限制（512MB）
 image_bound      = [ 10000, 10000 ]         # 图片尺寸上限10000x10000像素
@@ -97,11 +99,12 @@ suppress_preload = false                    # 禁用预加载
 # 文件信息获取
 fetchers = [
 	# Mimetype
-	{ id = "mime", url = "*", run = "mime.local", prio = "high" },
+	{ url = "*/", run = "mime.dir", prio = "high", group = "mime" },
+	{ url = "local://*", run = "mime.local", prio = "high", group = "mime" },
 ]
 # 文件类型识别
 spotters = [
-	{ mime = "inode/directory", run = "folder" },
+	{ mime = "folder/*", run = "folder" },
 	# Code
 	{ mime = "text/*", run = "code" },
 	{ mime = "application/{mbox,javascript,wine-extension-ini}", run = "code" },
@@ -128,7 +131,7 @@ preloaders = [
 	{ mime = "application/ms-opentype", run = "font" },
 ]
 previewers = [
-	{ url = "*/", run = "folder" },
+	{ mime = "folder/*", run = "folder" },
 	# Code
 	{ mime = "text/*", run = "code" },
 	{ mime = "application/{mbox,javascript,wine-extension-ini}", run = "code" },

@@ -172,8 +172,8 @@ rules = [
 	{ mime = "application/{pdf,doc,rtf}", fg = "#00ff00" },
 
 	# Fallback
-	{ name = "*", fg = "#ffffff" },
-	{ name = "*/", fg = "#79e5d5" }
+	{ url = "*", fg = "#ffffff" },
+	{ url = "*/", fg = "#79e5d5" }
 ]
 
 # }}}
