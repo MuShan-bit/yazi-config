@@ -1,0 +1,179 @@
+# vim:fileencoding=utf-8:foldmethod=marker
+
+# : Manager {{{
+
+[mgr]
+cwd = { fg = "#0f766e" }
+
+# Hovered
+hovered         = { fg = "#0f172a", bg = "#ccfbf1" }
+preview_hovered = { underline = true }
+
+# Find
+find_keyword  = { fg = "#b45309", bold = true, italic = true, underline = true }
+find_position = { fg = "#a21caf", bg = "reset", bold = true, italic = true }
+
+# Marker
+marker_copied   = { fg = "#15803d", bg = "#15803d" }
+marker_cut      = { fg = "#b91c1c", bg = "#b91c1c" }
+marker_marked   = { fg = "#15803d", bg = "#15803d" }
+marker_selected = { fg = "#b45309", bg = "#b45309" }
+
+# Tab
+tab_active   = { fg = "#ffffff", bg = "#0f766e", bold = true }
+tab_inactive = {}
+tab_width    = 1
+
+# Count
+count_copied   = { fg = "#0f172a", bg = "#15803d" }
+count_cut      = { fg = "#0f172a", bg = "#b91c1c" }
+count_selected = { fg = "#0f172a", bg = "#b45309" }
+
+# Border
+border_symbol = "│"
+border_style  = { fg = "#0f766e" }
+
+# }}}
+
+
+# : Tabs {{{
+
+[tabs]
+active   = { fg = "#0f172a", bg = "#0f766e", bold = true }
+inactive = { fg = "#0f766e", bg = "#e2e8f0" }
+
+# }}}
+
+
+# : Mode {{{
+
+[mode]
+
+normal_main = { fg = "#0f172a", bg = "#0f766e", bold = true }
+normal_alt  = { fg = "#0f766e", bg = "#e2e8f0" }
+
+# Select mode
+select_main = { fg = "#0f172a", bg = "#0891b2", bold = true }
+select_alt  = { fg = "#0891b2", bg = "#e2e8f0" }
+
+# Unset mode
+unset_main = { fg = "#0f172a", bg = "#b45309", bold = true }
+unset_alt  = { fg = "#b45309", bg = "#e2e8f0" }
+
+# }}}
+
+
+# : Status bar {{{
+
+[status]
+# Permissions
+perm_sep   = { fg = "#0f766e" }
+perm_type  = { fg = "#0f766e" }
+perm_read  = { fg = "#15803d" }
+perm_write = { fg = "#b45309" }
+perm_exec  = { fg = "#b91c1c" }
+
+# Progress
+progress_label  = { fg = "#334155", bold = true }
+progress_normal = { fg = "#0f766e", bg = "#e2e8f0" }
+progress_error  = { fg = "#b91c1c", bg = "#e2e8f0" }
+
+# }}}
+
+
+# : Pick {{{
+
+[pick]
+border   = { fg = "#a21caf" }
+active   = { fg = "#a21caf", bold = true }
+inactive = {}
+
+# }}}
+
+
+# : Input {{{
+
+[input]
+border   = { fg = "#a21caf" }
+title    = {}
+value    = {}
+selected = { fg = "#0f172a", bg = "#fef3c7" }
+
+# }}}
+
+
+# : Completion {{{
+
+[cmp]
+border   = { fg = "#0f766e" }
+
+# }}}
+
+
+# : Tasks {{{
+
+[tasks]
+border   = { fg = "#0f766e" }
+title   = {}
+hovered = { fg = "#0f766e", underline = true }
+
+# }}}
+
+
+# : Which {{{
+
+[which]
+mask            = { bg = "#e2e8f0" }
+cand            = { fg = "#0f766e" }
+rest            = { fg = "#0f766e" }
+desc            = { fg = "#0f766e" }
+separator       = "  "
+separator_style = { fg = "#64748b" }
+
+# }}}
+
+
+# : Help {{{
+
+[help]
+on      = { fg = "#0f766e" }
+run     = { fg = "#0f766e" }
+hovered = { fg = "#0f172a", bg = "#ccfbf1", bold = true }
+footer  = { fg = "#64748b", bg = "#f8fafc" }
+
+# }}}
+
+
+# : Notify {{{
+
+[notify]
+title_info  = { fg = "#15803d" }
+title_warn  = { fg = "#b45309" }
+title_error = { fg = "#b91c1c" }
+
+# }}}
+
+
+# : File-specific styles {{{
+
+[filetype]
+
+rules = [
+	# Images
+	{ mime = "image/*", fg = "#0f766e" },
+
+	# Media
+	{ mime = "{audio,video}/*", fg = "#b45309" },
+
+	# Archives
+	{ mime = "application/{zip,rar,7z*,tar,gzip,xz,zstd,bzip*,lzma,compress,archive,cpio,arj,xar,ms-cab*}", fg = "#0f766e" },
+
+	# Documents
+	{ mime = "application/{pdf,doc,rtf}", fg = "#15803d" },
+
+	# Fallback
+	{ url = "*", fg = "#334155" },
+	{ url = "*/", fg = "#0f766e" }
+]
+
+# }}}

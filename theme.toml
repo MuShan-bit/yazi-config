@@ -1,0 +1,6 @@
+#:schema https://yazi-rs.github.io/schemas/theme.json
+
+# Keep the built-in default theme, but use a darker background for the
+# secondary mode segment shown at the bottom of the window.
+[mode]
+normal_alt = { fg = "#8ab4f8", bg = "#26364a" }
