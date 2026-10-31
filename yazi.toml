@@ -13,7 +13,7 @@ linemode       = "size"                 # 行显示模式：显示大小
 show_hidden    = false                  # 隐藏以.开头的文件
 show_symlink   = true                   # 显示符号链接箭头
 scrolloff      = 5                      # 光标距离边缘最少保留5行
-mouse_events   = [ "click", "scroll" ]  # 启用鼠标点击和滚动
+mouse_events   = [ "click", "scroll", "drag" ]  # 启用鼠标点击、滚动和拖拽
 
 [preview]
 wrap            = "no"                  # 文本预览不自动换行
